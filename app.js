@@ -7,7 +7,11 @@ const THUMB_RE=/^(assets\/[a-z0-9._-]+|https:\/\/ghfmhgneqpxdbaicjkma\.supabase\
 
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const T={ko:{nav_rank:'랭킹',nav_explore:'둘러보기',nav_upload:'올리기',profile_make:'프로필 만들기',login:'로그인',
+const T={ko:{quick_ph:'작품 주소를 붙여넣으세요',paste:'붙여넣기',up_id:'내 아이디 (처음 한 번만)',up_login:'Google 로그인하고 올리기',nl_h:'아직 주소가 없어요',
+nl_claude_t:'Claude로 만들었다면',nl_claude_d:'만든 아티팩트에서 게시(Publish)나 공유를 눌러 누구나 볼 수 있게 한 뒤, 그 링크를 복사해 오세요. 새 탭에서 열릴 수 있어요.',
+nl_file_t:'HTML 파일이나 폴더가 있다면',nl_file_d:'시작 파일 이름을 index.html로 하고 폴더째 끌어다 놓으면 주소가 생겨요. 1시간 안에 Netlify에 가입해서 내 것으로 등록해야 계속 남아요.',nl_file_btn:'Netlify Drop 열기',
+nl_gh_t:'GitHub에 올렸다면',nl_gh_d:'저장소 Settings의 Pages를 켠 다음 저장소 주소를 붙여넣으세요. 게임 주소로 자동으로 바꿔드려요.',
+fix_gh:'GitHub 저장소 주소를 게임 주소로 바꿨어요',paste_fail:'붙여넣기가 막혀 있어요. 입력칸을 길게 누르거나 ⌘V로 붙여넣으세요',nav_rank:'랭킹',nav_explore:'둘러보기',nav_upload:'올리기',profile_make:'프로필 만들기',login:'로그인',
 hero_a:'AI로 뚝딱 만든 거,',hero_b:'링크 하나로 자랑하세요',hero_p:'게임, 앱, 웹사이트 뭐든 좋아요. 주소만 붙여넣으면 바로 올라가고, 누르면 뚝딱 안에서 바로 플레이돼요.',hero_cta:'내 작품 올리기',hero_cta2:'구경하기',
 st_works:'작품',st_makers:'제작자',st_countries:'참여 국가',art_t:'시상대 위에 게임, 앱, 웹사이트 창이 1등, 2등, 3등으로 올라가 있는 그림',
 rank_h:'랭킹',tab_works:'작품',tab_makers:'제작자',tab_countries:'국가 대항전',cty_sub:'나라별로 제작자 점수를 모두 더했어요',
@@ -16,14 +20,14 @@ rank_note:'점수는 좋아요 × 3 + 로그인해서 플레이한 사람 수예
 empty_rank:'이 기간엔 아직 순위가 없어요',empty_rank_sub:'작품이 좋아요를 받으면 여기에 올라와요.',empty_cty:'국가를 고른 제작자가 점수를 받으면 여기서 나라끼리 겨뤄요.',
 exp_h:'둘러보기',search_ph:'제목, 소개, 아이디로 찾기',cat_all:'전체',cat_game:'게임',cat_app:'앱',cat_web:'웹사이트',cat_tool:'도구',cat_art:'그림·음악',cat_etc:'기타',
 sort_hot:'인기순',sort_rise:'급상승',sort_new:'최신순',empty_exp:'첫 번째 작품을 기다리고 있어요',empty_exp_sub:'지금 올리면 바로 1등이에요.',no_match:'찾는 작품이 없어요',
-how_h:'올리는 건 세 단계면 끝나요',how1_t:'주소 붙여넣기',how1_d:'GitHub Pages, Vercel, Claude처럼 인터넷에 올라간 주소면 돼요.',how2_t:'제목이랑 한 줄 소개',how2_d:'제목은 사이트에서 알아서 가져와요. 한 줄 소개만 적어주세요.',how3_t:'올리기 누르면 끝',how3_d:'누르면 뚝딱 안에서 바로 플레이되고, 좋아요를 받으면 랭킹에 올라가요.',
+how_h:'올리는 건 세 단계면 끝나요',how1_t:'주소 붙여넣기',how1_d:'GitHub Pages, Vercel, Claude처럼 인터넷에 올라간 주소면 돼요.',how2_t:'제목이랑 한 줄 소개',how2_d:'제목은 사이트에서 알아서 가져와요. 한 줄 소개는 적고 싶으면 적어주세요.',how3_t:'올리기 누르면 끝',how3_d:'누르면 뚝딱 안에서 바로 플레이되고, 좋아요를 받으면 랭킹에 올라가요.',
 safe_h:'모두가 안심하고 누를 수 있게',safe1:'https 주소만 받고, 올리기 전에 실제로 열리는지 확인해요',safe2:'exe, apk 같은 설치 파일 링크는 막아요',safe3:'단축 주소는 막아요. 어디로 가는지 보여야 하니까요',safe4:'신고가 3건 쌓이면 자동으로 가려져요',
 foot:'뚝딱은 AI로 만든 작품을 누구나 나누는 곳이에요.',foot_p:'베타',
 loading:'불러오는 중이에요',offline:'데이터를 불러오지 못했어요. 잠시 후 다시 열어주세요.',
 pf_h:'프로필 만들기',pf_h2:'내 프로필',pf_id:'아이디',pf_id_hint:'2~16자, 한글·영문·숫자·밑줄(_)',pf_c:'국가/지역',pf_c_hint:'랭킹에서 아이디 옆에 표시돼요. 원하지 않으면 선택 안 함을 고르세요.',pf_save:'저장',pf_mine:'내 작품',pf_none:'아직 올린 작품이 없어요',logged_as:'{e} 계정으로 로그인했어요',logout:'로그아웃',
 err_id_bad:'아이디는 2~16자의 한글, 영문, 숫자, 밑줄만 쓸 수 있어요',err_id_taken:'이미 누가 쓰고 있는 아이디예요',
 login_h:'로그인',login_p:'게임은 로그인 없이 바로 할 수 있어요. 좋아요를 누르거나 작품을 올리려면 로그인해 주세요.',login_btn:'Google로 계속하기',login_hint:'아이디랑 국가는 다음 화면에서 정해요.',err_login:'로그인을 시작하지 못했어요. 잠시 후 다시 해주세요',claimed:'Jay 계정이 연결됐어요. 이제 관리자예요',
-up_h:'작품 올리기',up_h2:'작품 고치기',up_url:'작품 주소',up_url_hint:'인터넷에서 바로 열리는 주소를 붙여넣으세요',
+up_h:'작품 올리기',up_h2:'작품 고치기',up_url:'작품 주소',up_url_hint:'주소나 공유 메시지를 통째로 붙여넣어도 돼요',
 chk_https:'https 주소',chk_format:'올바른 주소',chk_dl:'설치 파일 아님',chk_short:'단축 주소 아님',chk_ip:'IP 주소 아님',chk_dupe:'처음 올라오는 주소',host_known:'검증된 호스팅',host_other:'일반 웹사이트',
 live_wait:'사이트를 직접 열어보는 중이에요',live_ok:'사이트가 잘 열려요',live_embed:'뚝딱 안에서 바로 플레이돼요',live_noembed:'이 사이트는 다른 곳 안에서 열리는 걸 막아둬서 새 탭으로 열려요',live_skip:'사이트를 확인하지 못했어요. 그래도 올릴 수 있어요',
 live_broken:'주소가 열리지 않아요. 주소를 다시 확인해주세요',live_download:'파일을 내려받는 링크예요. 웹에서 열리는 주소만 받아요',live_unreachable:'사이트에 연결할 수 없어요',live_short:'단축 주소예요',live_https:'https 주소가 아니에요',live_ip:'IP 주소나 내부 주소예요',live_format:'올바른 주소가 아니에요',
@@ -36,7 +40,11 @@ rp_h:'왜 신고하나요?',rp_spam:'스팸이나 광고',rp_bad:'위험하거�
 del_q:'이 작품을 삭제할까요? 받은 좋아요도 함께 사라지고 되돌릴 수 없어요.',cancel:'취소',yes_del:'삭제',
 toast_saved:'저장했어요',toast_posted:'올라갔어요!',toast_del:'삭제했어요',toast_out:'로그아웃했어요',err_save:'저장하지 못했어요. 다시 시도해주세요',self_like:'내 작품엔 좋아요를 누를 수 없어요',gone:'찾을 수 없는 작품이에요',
 pts:'점',opens:'플레이',makers_n:'제작자 {n}명',works_n:'작품 {n}개',close:'닫기',copy_hint:'아래 링크를 복사해서 보내세요',lang:'EN'},
-en:{nav_rank:'Rankings',nav_explore:'Explore',nav_upload:'Share',profile_make:'Create profile',login:'Log in',
+en:{quick_ph:'Paste your link',paste:'Paste',up_id:'Your ID (just once)',up_login:'Log in with Google and share',nl_h:'I don’t have a link yet',
+nl_claude_t:'Made it with Claude',nl_claude_d:'Publish or share your artifact so anyone can view it, then copy that link. It may open in a new tab.',
+nl_file_t:'Have an HTML file or folder',nl_file_d:'Name the start file index.html and drag the whole folder in to get a link. Sign up to Netlify and claim it within an hour to keep it.',nl_file_btn:'Open Netlify Drop',
+nl_gh_t:'Put it on GitHub',nl_gh_d:'Turn on Pages in the repository settings, then paste the repository address. We turn it into the game address.',
+fix_gh:'Turned the GitHub repository address into the game address',paste_fail:'Pasting is blocked here. Long press the box or use ⌘V',nav_rank:'Rankings',nav_explore:'Explore',nav_upload:'Share',profile_make:'Create profile',login:'Log in',
 hero_a:'Made something with AI?',hero_b:'Show it off with one link',hero_p:'Games, apps, websites, anything goes. Paste the address and it goes live, and anyone can play it right here with one tap.',hero_cta:'Share my work',hero_cta2:'Look around',
 st_works:'works',st_makers:'makers',st_countries:'countries',art_t:'A podium with game, app and website windows placed first, second and third',
 rank_h:'Rankings',tab_works:'Works',tab_makers:'Makers',tab_countries:'Country battle',cty_sub:'Every maker’s points, added up by country',
@@ -45,14 +53,14 @@ rank_note:'Score is likes × 3 plus the number of signed in people who played it
 empty_rank:'No rankings for this period yet',empty_rank_sub:'Works show up here once they get likes.',empty_cty:'Countries compete here once makers who picked one start scoring.',
 exp_h:'Explore',search_ph:'Search titles, descriptions, IDs',cat_all:'All',cat_game:'Games',cat_app:'Apps',cat_web:'Websites',cat_tool:'Tools',cat_art:'Art & music',cat_etc:'Other',
 sort_hot:'Popular',sort_rise:'Rising',sort_new:'Newest',empty_exp:'Waiting for the very first work',empty_exp_sub:'Share now and you’re number one.',no_match:'Nothing matches that',
-how_h:'Sharing takes three steps',how1_t:'Paste the link',how1_d:'Any address that’s live on the web, like GitHub Pages, Vercel or Claude.',how2_t:'Title and one line',how2_d:'We pull the title from the site. Just add one line about it.',how3_t:'Hit share',how3_d:'People play it right here in one tap, and it climbs the rankings as it gets likes.',
+how_h:'Sharing takes three steps',how1_t:'Paste the link',how1_d:'Any address that’s live on the web, like GitHub Pages, Vercel or Claude.',how2_t:'Title and one line',how2_d:'We pull the title from the site. Add one line about it if you like.',how3_t:'Hit share',how3_d:'People play it right here in one tap, and it climbs the rankings as it gets likes.',
 safe_h:'Safe for everyone to click',safe1:'Only https links, and we open each one before it goes live',safe2:'Installer links such as exe or apk are blocked',safe3:'Short links are blocked so you can see where you’re going',safe4:'Three reports hide a work automatically',
 foot:'뚝딱 (ttukttak) is where anyone shares what they made with AI.',foot_p:'Beta',
 loading:'Loading',offline:'Couldn’t load the data. Please try again in a moment.',
 pf_h:'Create your profile',pf_h2:'My profile',pf_id:'ID',pf_id_hint:'2 to 16 letters, numbers or _',pf_c:'Country or region',pf_c_hint:'Shown next to your ID in rankings. Pick Prefer not to say to leave it out.',pf_save:'Save',pf_mine:'My works',pf_none:'You haven’t shared anything yet',logged_as:'Signed in as {e}',logout:'Log out',
 err_id_bad:'IDs use 2 to 16 letters, numbers or _',err_id_taken:'Someone already uses that ID',
 login_h:'Log in',login_p:'Playing needs no account. Log in to like works or share your own.',login_btn:'Continue with Google',login_hint:'You’ll pick an ID and country next.',err_login:'Couldn’t start the login. Please try again',claimed:'Jay’s account is linked. You’re an admin now',
-up_h:'Share your work',up_h2:'Edit your work',up_url:'Link',up_url_hint:'Paste an address that opens on the web',
+up_h:'Share your work',up_h2:'Edit your work',up_url:'Link',up_url_hint:'A link or a whole share message both work',
 chk_https:'https link',chk_format:'Valid address',chk_dl:'Not an installer',chk_short:'Not a short link',chk_ip:'Not a raw IP',chk_dupe:'Not posted before',host_known:'Known host',host_other:'Regular website',
 live_wait:'Opening the site to check it',live_ok:'The site opens fine',live_embed:'Plays right here on 뚝딱',live_noembed:'This site doesn’t allow being shown inside other pages, so it opens in a new tab',live_skip:'Couldn’t check the site, but you can still share it',
 live_broken:'That address doesn’t open. Please check it',live_download:'That’s a download link. Only pages that open on the web are allowed',live_unreachable:'Couldn’t reach that site',live_short:'That’s a short link',live_https:'That isn’t an https link',live_ip:'That’s an IP or internal address',live_format:'That isn’t a valid address',
@@ -129,6 +137,10 @@ const n=norm(s),dupe=!!n&&S.works.some(w=>w.id!==selfId&&norm(w.u)===n);
 const items=[['chk_https',https],['chk_format',fmt],['chk_dl',fmt&&!dl],['chk_short',fmt&&!short],['chk_ip',fmt&&!ip],['chk_dupe',fmt&&!dupe]];
 return{ok:items.every(x=>x[1]),items,host,known:KNOWN.some(k=>host===k||host.endsWith('.'+k))}}
 
+/* accept whatever people paste: a share message, a bare domain, a GitHub repo */
+function tidyUrl(raw){let s=String(raw||'').trim();if(!s)return{url:'',gh:false};const m=s.match(/https?:\/\/[^\s<>"'`]+/i);if(m)s=m[0].replace(/[),.!?\]]+$/,'');else if(/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(s)&&!/\.html?$/i.test(s.split('/')[0]))s='https://'+s;
+s=s.replace(/^http:\/\//i,'https://');const g=s.match(/^https:\/\/(?:www\.)?github\.com\/([A-Za-z0-9-]+)\/([A-Za-z0-9._-]+?)(?:\.git)?\/?$/i);if(g){const user=g[1].toLowerCase(),repo=g[2];return{url:'https://'+user+'.github.io/'+(repo.toLowerCase()===user+'.github.io'?'':repo+'/'),gh:true}}return{url:s,gh:false}}
+
 /* render */
 function renderHeader(){const el=$('#me');if(S.me){el.dataset.act='profile';el.innerHTML=`${avatar(S.uid,S.me.h)}<span>${esc(S.me.h)}</span>${flag(S.me.c)}`;el.setAttribute('aria-label',S.me.h)}else if(S.uid){el.dataset.act='profile';el.innerHTML=`${I.user}<span>${esc(t('profile_make'))}</span>`;el.setAttribute('aria-label',t('profile_make'))}else{el.dataset.act='login';el.innerHTML=`${I.user}<span>${esc(t('login'))}</span>`;el.setAttribute('aria-label',t('login'))}el.hidden=!S.sb}
 function renderNote(){const n=$('#note');const m=S.err?t('offline'):'';n.textContent=m;n.hidden=!m}
@@ -173,9 +185,10 @@ function renderPlayerBar(){if(!S.player)return;const w=find(S.player);if(!w)retu
 function render(){renderHeader();renderNote();renderStats();renderRank();renderExplore();renderPlayerBar();if(S.modal==='m-detail')renderDetail();if(S.modal==='m-profile')renderMine()}
 
 /* upload form helpers */
-function renderCheck(){const v=$('#up-url').value.trim(),box=$('#chk'),hb=$('#hostb'),lv=$('#live');if(!v){box.innerHTML=['chk_https','chk_format','chk_dl','chk_short','chk_ip','chk_dupe'].map(k=>`<li><i></i>${esc(t(k))}</li>`).join('');hb.textContent='';lv.innerHTML='';return}
-const r=checkUrl(v,S.edit?.id);box.innerHTML=r.items.map(([k,ok])=>`<li class="${ok?'y':'n'}">${ok?I.check:I.no}${esc(t(k))}</li>`).join('');hb.textContent=r.host?(r.known?t('host_known'):t('host_other'))+' · '+r.host:'';
-const c=S.check;if(!r.ok||!c){lv.innerHTML='';return}
+function renderCheck(){const v=$('#up-url').value.trim(),box=$('#chk'),lv=$('#live');const r=v?checkUrl(v,S.edit?.id):null;
+$('#up-rest').hidden=!S.edit&&!(r&&r.ok);$('#nolink').hidden=!!(r&&r.ok)||!!S.edit;
+box.innerHTML=r&&!r.ok?r.items.filter(x=>!x[1]).slice(0,1).map(([k])=>`<li class="n">${I.no}${esc(t(k))}</li>`).join(''):'';
+const c=S.check;if(!r||!r.ok||!c){lv.innerHTML='';return}
 if(c.state==='wait'){lv.className='live';lv.innerHTML=`<i class="spin"></i>${esc(t('live_wait'))}`;return}
 if(c.ok===true){lv.className='live y';lv.innerHTML=`${I.check}${esc(t('live_ok'))} · ${esc(c.embed==='no'?t('live_noembed'):t('live_embed'))}`;return}
 if(c.ok===false){lv.className='live n';lv.innerHTML=`${I.no}${esc(t('live_'+(['broken','download','unreachable','short','https','ip','format'].includes(c.reason)?c.reason:'broken')))}`;return}
@@ -186,15 +199,22 @@ if(seq!==S.checkSeq)return;S.check={state:'done',ok:res.ok,reason:res.reason||''
 const ti=$('#up-title');if(S.check.ok&&S.check.title&&!S.titleTouched&&!ti.value.trim())ti.value=S.check.title.slice(0,40);renderCheck()},450)}
 let prevUrl=null;function renderPrev(){const b=$('#prev');if(prevUrl){URL.revokeObjectURL(prevUrl);prevUrl=null}let src='';if(S.thumbFile){prevUrl=URL.createObjectURL(S.thumbFile);src=prevUrl}else if(S.edit?.th&&!S.thumbRm&&THUMB_RE.test(S.edit.th))src=S.edit.th;if(!src){b.hidden=true;b.innerHTML='';return}b.hidden=false;b.innerHTML=`<img src="${esc(src)}" alt=""><button type="button" class="gb s" data-act="thumb-rm">${esc(t('up_thumb_rm'))}</button>`}
 
+function fixUrlBox(){const el=$('#up-url'),fx=tidyUrl(el.value);if(fx.url&&fx.url!==el.value.trim()){el.value=fx.url;if(fx.gh)toast(t('fix_gh'));onUrlInput()}}
+async function pasteUrl(){try{const v=await navigator.clipboard.readText();if(!v)throw 0;$('#up-url').value=v;onUrlInput();fixUrlBox()}catch(e){toast(t('paste_fail'));$('#up-url').focus()}}
+function syncUploadUser(){$('#up-idf').hidden=!(S.uid&&!S.me);$('#thumb-f').hidden=!S.uid;$('#up-go').textContent=t(S.edit?'up_save':S.uid?'up_go':'up_login')}
+const DRAFT=['url','title','desc','ai','time','tip'];
+function saveDraft(){const d={};for(const k of DRAFT)d[k]=$('#up-'+k).value;d.cat=document.querySelector('input[name=up-cat]:checked')?.value;ss.set('tt-draft',JSON.stringify(d))}
+function restoreDraft(){let d=null;try{d=JSON.parse(ss.get('tt-draft'))}catch(e){}ss.del('tt-draft');if(!d)return;for(const k of DRAFT)$('#up-'+k).value=d[k]||'';S.titleTouched=!!d.title;const r=document.querySelector(`input[name=up-cat][value="${CATS.includes(d.cat)?d.cat:'game'}"]`);if(r)r.checked=true;if(d.ai||d.time||d.tip)$('#up-more').open=true;onUrlInput()}
+
 /* language */
 function buildSelects(){const pc=$('#pf-c'),cv=pc.value;pc.innerHTML=`<option value="">${esc(t('t_none'))}</option>`+CC.map(c=>`<option value="${c[0]}">${esc(L==='ko'?c[1]:c[2])}</option>`).join('');pc.value=cv;
 const ai=$('#up-ai'),av=ai.value;ai.innerHTML=`<option value="">${esc(t('t_none'))}</option>`+AIS.map(a=>`<option value="${a}">${esc(a==='etc'?t('ai_etc'):a)}</option>`).join('');ai.value=av;
 const uc=$('#up-cats'),cur=uc.querySelector('input:checked')?.value||'game';uc.innerHTML=CATS.map(c=>`<label><input type="radio" name="up-cat" value="${c}"${c===cur?' checked':''}><span>${esc(t('cat_'+c))}</span></label>`).join('')}
-function applyLang(){document.documentElement.lang=L;for(const el of document.querySelectorAll('[data-t]'))el.textContent=t(el.dataset.t);for(const el of document.querySelectorAll('[data-tp]'))el.placeholder=t(el.dataset.tp);for(const el of document.querySelectorAll('[data-ta]')){el.setAttribute('aria-label',t(el.dataset.ta));el.title=t(el.dataset.ta)}$('#lang').textContent=t('lang');for(const b of document.querySelectorAll('.x'))b.innerHTML=I.x;$('#p-back').innerHTML=I.back;$('#p-full').innerHTML=I.full;$('#p-ext').innerHTML=I.ext;$('#p-info').innerHTML=I.info;buildSelects();if(S.modal==='m-upload')renderCheck();render()}
+function applyLang(){document.documentElement.lang=L;for(const el of document.querySelectorAll('[data-t]'))el.textContent=t(el.dataset.t);for(const el of document.querySelectorAll('[data-tp]'))el.placeholder=t(el.dataset.tp);for(const el of document.querySelectorAll('[data-ta]')){el.setAttribute('aria-label',t(el.dataset.ta));el.title=t(el.dataset.ta)}$('#lang').textContent=t('lang');for(const b of document.querySelectorAll('.x'))b.innerHTML=I.x;$('#p-back').innerHTML=I.back;$('#p-full').innerHTML=I.full;$('#p-ext').innerHTML=I.ext;$('#p-info').innerHTML=I.info;buildSelects();if(S.modal==='m-upload'){renderCheck();syncUploadUser()}render()}
 function setLang(l){L=l;store.set('tt-lang',l);applyLang()}
 
 /* modals */
-function open(id){const ov=$('#ov');if(ov.hidden)S.lastFocus=document.activeElement;ov.hidden=false;for(const s of ov.querySelectorAll('.sheet'))s.hidden=s.id!==id;S.modal=id;document.documentElement.classList.add('lock');const sh=$('#'+id);const el=id==='m-profile'||id==='m-upload'?sh.querySelector('input[type=text],input[type=url]'):sh;setTimeout(()=>(el||sh).focus(),20)}
+function open(id){const ov=$('#ov');if(ov.hidden)S.lastFocus=document.activeElement;ov.hidden=false;for(const s of ov.querySelectorAll('.sheet'))s.hidden=s.id!==id;S.modal=id;document.documentElement.classList.add('lock');const sh=$('#'+id);const el=id==='m-profile'||id==='m-upload'?sh.querySelector(id==='m-upload'?'#up-url':'input[type=text]'):sh;setTimeout(()=>(el||sh).focus(),20)}
 function close(){$('#ov').hidden=true;S.modal=null;S.detail=null;S.reporting=false;S.copyUrl=null;if(!S.player)document.documentElement.classList.remove('lock');try{S.lastFocus?.focus()}catch(e){}}
 let tt;function toast(m){const el=$('#toast');el.textContent=m;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{el.hidden=true},2800)}
 function ask(msg,fn){S.back=S.modal;S.confirmFn=fn;$('#cf-msg').textContent=msg;open('m-confirm')}
@@ -206,7 +226,7 @@ function needLogin(intent){if(S.uid)return true;S.loginIntent=intent||null;open(
 async function login(){if(S.loginIntent)ss.set('tt-intent',S.loginIntent);const{error}=await S.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:pageUrl()}});if(error)toast(t('err_login'))}
 async function logout(){await S.sb.auth.signOut();close();toast(t('toast_out'))}
 async function afterLogin(){if(!S.uid)return;const code=ss.get('tt-claim');if(code){ss.del('tt-claim');const{data}=await S.sb.rpc('tt_claim',{p_code:code});if(data){await refresh();toast(t('claimed'))}}
-const intent=ss.get('tt-intent');ss.del('tt-intent');if(!intent)return;if(intent==='upload'&&!S.me){S.after='upload';openProfile();toast(t('need_pf'));return}resume(intent)}
+const intent=ss.get('tt-intent');ss.del('tt-intent');if(!intent)return;resume(intent)}
 function resume(intent){if(intent==='upload')openUpload();else if(intent==='profile')openProfile();else if(intent&&intent.startsWith('like:'))toggleLike(intent.slice(5))}
 
 /* profile */
@@ -217,17 +237,19 @@ const old=S.me,btn=e.submitter;if(btn)btn.disabled=true;try{const q=old?S.sb.fro
 if(error){if(error.code==='23505')err.textContent=t('err_id_taken');else fail(error);return}await refresh();toast(t('toast_saved'));const nx=S.after;S.after=null;if(nx&&nx!=='profile'){close();resume(nx)}else if(!old)close();else renderMine()}finally{if(btn)btn.disabled=false}}
 
 /* upload */
-function startUpload(){if(!needLogin('upload'))return;if(!S.me){S.after='upload';openProfile();toast(t('need_pf'));return}openUpload()}
-function openUpload(w){S.edit=w||null;S.thumbFile=null;S.thumbRm=false;S.check=null;S.titleTouched=!!w;$('#up-form').reset();buildSelects();$('#up-h').textContent=t(w?'up_h2':'up_h');$('#up-go').textContent=t(w?'up_save':'up_go');$('#up-more').open=false;
+function startUpload(url){openUpload();if(url){$('#up-url').value=url;onUrlInput();fixUrlBox()}}
+function openUpload(w){S.edit=w||null;S.thumbFile=null;S.thumbRm=false;S.check=null;S.titleTouched=!!w;$('#up-form').reset();buildSelects();$('#up-h').textContent=t(w?'up_h2':'up_h');$('#nolink').open=false;$('#up-more').open=false;
 if(w){$('#up-url').value=w.u||'';$('#up-title').value=w.t||'';$('#up-desc').value=w.d||'';const r=document.querySelector(`input[name=up-cat][value="${CATS.includes(w.c)?w.c:'etc'}"]`);if(r)r.checked=true;$('#up-ai').value=AIS.includes(w.ai)?w.ai:'';$('#up-time').value=TIMES.includes(w.h)?w.h:'';$('#up-tip').value=w.tip||'';if(w.ai||w.h||w.tip||w.th)$('#up-more').open=true}
-$('#up-err').textContent='';renderPrev();renderCheck();open('m-upload')}
+$('#up-err').textContent='';syncUploadUser();renderPrev();renderCheck();open('m-upload');if(!w)restoreDraft()}
 async function shrink(f){try{const bmp=await createImageBitmap(f),sc=Math.min(1,960/bmp.width),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(bmp.width*sc));cv.height=Math.max(1,Math.round(bmp.height*sc));cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);return await new Promise(r=>cv.toBlob(b=>r(b),'image/jpeg',.86))}catch(e){return null}}
 async function uploadThumb(f){const blob=await shrink(f);if(!blob)throw new Error('image');const path=`${S.uid}/${crypto.randomUUID()}.jpg`;const{error}=await S.sb.storage.from('tt-thumbs').upload(path,blob,{contentType:'image/jpeg'});if(error)throw error;return S.sb.storage.from('tt-thumbs').getPublicUrl(path).data.publicUrl}
 function dropThumb(url){if(url&&url.startsWith(THUMB_PUB))S.sb.storage.from('tt-thumbs').remove([url.slice(THUMB_PUB.length)]).catch(()=>{})}
-async function submitUpload(e){e.preventDefault();if(!needLogin('upload'))return;const err=$('#up-err'),url=$('#up-url').value.trim(),c=checkUrl(url,S.edit?.id),was=S.edit;if(!c.ok){err.textContent=t('err_link');$('#up-url').focus();return}
+async function submitUpload(e){e.preventDefault();fixUrlBox();const err=$('#up-err'),url=$('#up-url').value.trim(),c=checkUrl(url,S.edit?.id),was=S.edit;if(!c.ok){err.textContent=t('err_link');$('#up-url').focus();return}
 const same=was&&was.u===url;if(!same){if(S.check?.state==='wait'){err.textContent=t('err_wait');return}if(S.check?.ok===false){err.textContent=t('live_'+(S.check.reason||'broken'));return}}
 const title=$('#up-title').value.trim();if(!title){err.textContent=t('err_title');$('#up-title').focus();return}
-const btn=$('#up-go');btn.disabled=true;err.textContent='';try{let th=was?.th||'';if(S.thumbRm)th='';if(S.thumbFile)th=await uploadThumb(S.thumbFile);
+if(!S.uid){saveDraft();S.loginIntent='upload';login();return}
+let newId='';if(!S.me){newId=$('#up-id').value.trim();if(!/^[A-Za-z0-9_가-힣]{2,16}$/.test(newId)){err.textContent=t('err_id_bad');$('#up-id').focus();return}}
+const btn=$('#up-go');btn.disabled=true;err.textContent='';try{if(newId){const{error:pe}=await S.sb.from('tt_profiles').insert({id:S.uid,handle:newId,country:''});if(pe){err.textContent=t(pe.code==='23505'?'err_id_taken':'err_save');return}await refresh();syncUploadUser()}let th=was?.th||'';if(S.thumbRm)th='';if(S.thumbFile)th=await uploadThumb(S.thumbFile);
 const cat=document.querySelector('input[name=up-cat]:checked')?.value,ai=$('#up-ai').value,h=$('#up-time').value;
 const embed=same?was.embed:(S.check?.ok?S.check.embed:'unknown');
 const row={title:title.slice(0,40),descr:$('#up-desc').value.trim().slice(0,90),url,category:CATS.includes(cat)?cat:'etc',ai:AIS.includes(ai)?ai:'',time_spent:TIMES.includes(h)?h:'',tip:$('#up-tip').value.trim().slice(0,1200),thumb:th,embed};
@@ -263,7 +285,7 @@ function route(){const h=location.hash;if(h.startsWith('#claim=')){ss.set('tt-cl
 
 /* events */
 document.addEventListener('click',e=>{if(e.target.id==='ov'){close();return}const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
-switch(a){case'play':playWork(id);break;case'ext':recordPlay(id);break;case'detail':openDetail(id);break;case'like':toggleLike(id);break;case'upload':startUpload();break;case'profile':openProfile();break;case'login':needLogin(null);break;case'google':login();break;case'logout':logout();break;case'close':close();break;case'lang':setLang(L==='ko'?'en':'ko');break;
+switch(a){case'play':playWork(id);break;case'ext':recordPlay(id);break;case'detail':openDetail(id);break;case'like':toggleLike(id);break;case'upload':startUpload();break;case'paste':pasteUrl();break;case'profile':openProfile();break;case'login':needLogin(null);break;case'google':login();break;case'logout':logout();break;case'close':close();break;case'lang':setLang(L==='ko'?'en':'ko');break;
 case'tab':S.tab=b.dataset.v;renderRank();break;case'period':S.period=b.dataset.v;renderRank();if(S.sb)statsFrom(since(S.period)).then(o=>{S.st.per=o;renderRank()},()=>{});break;case'cat':S.cat=b.dataset.v;renderExplore();break;
 case'maker':{const h=S.profiles[id]?.h||'';$('#q').value=h;S.q=h;S.cat='all';renderExplore();$('#explore').scrollIntoView();break}
 case'edit':{const w=find(id);if(w&&w.by===S.uid)openUpload(w);break}
@@ -274,7 +296,9 @@ case'pclose':closePlayer();break;case'pfull':fullScreen();break;case'pinfo':if(S
 case'thumb-rm':S.thumbFile=null;S.thumbRm=true;$('#up-file').value='';renderPrev();break}});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(S.modal)close();else if(S.player&&!(document.fullscreenElement||document.webkitFullscreenElement))closePlayer()});
 $('#pf-form').addEventListener('submit',saveProfile);$('#up-form').addEventListener('submit',submitUpload);
-$('#up-url').addEventListener('input',onUrlInput);$('#up-title').addEventListener('input',()=>{S.titleTouched=true});
+$('#up-url').addEventListener('input',onUrlInput);$('#up-url').addEventListener('change',fixUrlBox);$('#up-url').addEventListener('paste',()=>setTimeout(fixUrlBox,0));
+$('#quick').addEventListener('submit',e=>{e.preventDefault();const el=$('#quick-url'),v=el.value;el.value='';startUpload(v)});
+$('#quick-url').addEventListener('paste',()=>setTimeout(()=>$('#quick').requestSubmit(),0));$('#up-title').addEventListener('input',()=>{S.titleTouched=true});
 $('#up-file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!/^image\//.test(f.type)||f.size>8e6){$('#up-err').textContent=t('err_img');e.target.value='';return}$('#up-err').textContent='';S.thumbFile=f;S.thumbRm=false;renderPrev()});
 let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value;renderExplore()},150)});
 $('#sort').addEventListener('change',e=>{S.sort=e.target.value;renderExplore()});
